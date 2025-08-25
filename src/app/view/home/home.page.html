@@ -1,0 +1,59 @@
+<app-header [darkMode]="darkMode" (darkModeChange)="onDarkModeChange($event)"></app-header>
+
+<ion-content [fullscreen]="true" >
+  <ion-accordion-group [multiple]="true" [value]="['first', 'third']" *ngFor="let contato of contatos">
+    <ion-accordion>
+      <ion-item slot="header" >
+        <ion-label>Nome: {{contato.nome}}</ion-label>
+      </ion-item>
+      <ion-card slot="content" >
+        <ng-container *ngIf="editandoContato === contato; else visualizar">
+          <ion-item>
+            <ion-label position="stacked">Nome</ion-label>
+            <ion-input [(ngModel)]="contatoEditado!.nome"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Telefone</ion-label>
+            <ion-input [(ngModel)]="contatoEditado!.telefone"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Gênero</ion-label>
+            <ion-select placeholder="Selecione" [(ngModel)]="contatoEditado!.genero">
+              <ion-select-option value="Masculino">Masculino</ion-select-option>
+              <ion-select-option value="Feminino">Feminino</ion-select-option>
+              <ion-select-option value="Não declarar">Não declarar</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Data de Nascimento</ion-label>
+            <ion-input type="text" [(ngModel)]="contatoEditado!.dataNascimento" placeholder="DD/MM/AAAA"></ion-input>
+          </ion-item>
+        </ng-container>
+        <ng-template #visualizar>
+          <p>Telefone: {{contato.telefone}}</p>
+          <p>Gênero: {{contato.genero}}</p>
+          <p>Data de Nascimento: {{contato.dataNascimento}}</p>
+        </ng-template>
+      </ion-card>
+      <ion-item slot="content">
+        <ng-container *ngIf="editandoContato === contato; else botoesPadrao">
+          <ion-button color="success" (click)="salvarContato()">Salvar</ion-button>
+        </ng-container>
+        <ng-template #botoesPadrao>
+          <ion-button fill="clear" (click)="editarContato(contato)">
+            <ion-icon slot="icon-only" name="pencil"></ion-icon>
+          </ion-button>
+        </ng-template>
+        <ion-button fill="clear" color="danger" (click)="removerContato(contato)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="irParaCadastrar()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
